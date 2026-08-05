@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "The Arc — Active Manifesto",
+  "short_name": "The Arc",
+  "description": "A personal manifesto of exile, restraint, and stewardship.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d100d",
+  "theme_color": "#0d100d",
+  "icons": [
+    {"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ],
+  "shortcuts": [
+    {"name":"The Code","url":"./#code"},
+    {"name":"North Star","url":"./#north-star"},
+    {"name":"The Filter","url":"./#filter"}
+  ]
+}
