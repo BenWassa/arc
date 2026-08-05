@@ -1,1 +1,79 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d100d"><title>The Arc — Offline</title><style>:root{color-scheme:dark}body{min-height:100svh;margin:0;display:grid;place-items:center;padding:28px;background:#0d100d;color:#eee8dc;font-family:Georgia,serif}.box{max-width:620px;border-top:1px solid #c59655;padding-top:25px}p{color:#c5bdad;line-height:1.7;font-family:system-ui,sans-serif}a{color:#dfb873}</style></head><body><main class="box"><h1>The Arc is offline.</h1><p>The cached manifesto is available after the site has been visited once online.</p><p><a href="./">Try again</a></p></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d100d">
+<title>The Arc — no cached copy</title>
+<style>
+  :root { color-scheme: dark }
+
+  body {
+    min-height: 100svh;
+    margin: 0;
+    padding: 28px;
+    display: grid;
+    place-items: center;
+    background: #0d100d;
+    color: #9e9687;
+    font-family: Literata, Georgia, serif;
+    font-size: 17px;
+    line-height: 1.66;
+  }
+
+  main { max-width: 46ch }
+
+  p.eyebrow {
+    margin: 0 0 24px;
+    color: #c8994f;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 0 0 20px;
+    padding-top: 24px;
+    border-top: 1px solid #c8994f;
+    color: #efe9dd;
+    font-size: clamp(2rem, 7vw, 3rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  p { margin: 0 0 18px; text-wrap: pretty }
+
+  a {
+    display: inline-block;
+    min-height: 46px;
+    margin-top: 8px;
+    padding: 12px 24px;
+    border: 1px solid #8d8576;
+    color: #efe9dd;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  a:hover { border-color: #c8994f; color: #e3be7c }
+  a:focus-visible { outline: 2px solid #e3be7c; outline-offset: 4px }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">No connection</p>
+  <h1>Nothing cached yet.</h1>
+  <p>
+    The Arc keeps a copy of itself for exactly this moment, but it has to be read
+    online once before there is anything to keep.
+  </p>
+  <p>Open it once with a connection and it will be here without one from then on.</p>
+  <a href="./">Try again</a>
+</main>
+</body>
+</html>
