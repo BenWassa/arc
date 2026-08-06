@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0d100d"/><circle cx="256" cy="256" r="184" fill="none" stroke="#2b3029" stroke-width="3"/><circle cx="256" cy="256" r="132" fill="none" stroke="#2b3029" stroke-width="3"/><path d="M95 367A184 184 0 0 1 191 82" fill="none" stroke="#c59655" stroke-width="14" stroke-linecap="round"/><path d="M169 361A132 132 0 0 1 357 143" fill="none" stroke="#eee8dc" stroke-width="8" stroke-linecap="round"/><circle cx="357" cy="143" r="13" fill="#dfb873"/><text x="256" y="292" text-anchor="middle" fill="#eee8dc" font-family="Georgia,serif" font-size="120" font-style="italic">A</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="The Arc">
+  <rect width="512" height="512" rx="112" fill="#0d100d"/>
+  <line x1="98" y1="412" x2="414" y2="412" stroke="#333a30" stroke-width="7" stroke-linecap="round"/>
+  <path d="M124 362C188 328 234 298 286 236C324 190 352 166 380 144"
+        fill="none" stroke="#4a3a20" stroke-width="40" stroke-linecap="round"/>
+  <path d="M124 362C188 328 234 298 286 236C324 190 352 166 380 144"
+        fill="none" stroke="#c8994f" stroke-width="19" stroke-linecap="round"/>
+  <rect x="-22" y="-22" width="44" height="44" rx="4" transform="translate(124 362) rotate(45)"
+        fill="#0d100d" stroke="#c8994f" stroke-width="11"/>
+  <rect x="-25" y="-25" width="50" height="50" rx="4" transform="translate(286 236) rotate(45)"
+        fill="#0d100d" stroke="#c8994f" stroke-width="11"/>
+  <rect x="-34" y="-34" width="68" height="68" rx="5" transform="translate(384 140) rotate(45)"
+        fill="#e3be7c"/>
+</svg>

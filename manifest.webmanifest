@@ -2,18 +2,41 @@
   "id": "./",
   "name": "The Arc — Active Manifesto",
   "short_name": "The Arc",
-  "description": "A personal manifesto of exile, restraint, and stewardship.",
+  "description": "Seven laws of governed capability, five gates before action, and the counterfeit each virtue turns into.",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["lifestyle", "books", "productivity"],
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#0d100d",
   "theme_color": "#0d100d",
   "icons": [
-    {"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "screenshots": [
+    {
+      "src": "./screenshots/desktop.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "The Arc — the thesis and the three stages"
+    },
+    {
+      "src": "./screenshots/mobile.png",
+      "sizes": "412x915",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "The Arc on a phone"
+    }
   ],
   "shortcuts": [
-    {"name":"The Code","url":"./#code"},
-    {"name":"North Star","url":"./#north-star"},
-    {"name":"The Filter","url":"./#filter"}
+    { "name": "The code", "short_name": "Code", "url": "./#code" },
+    { "name": "The north star", "short_name": "North star", "url": "./#north-star" },
+    { "name": "Run the filter", "short_name": "Filter", "url": "./#filter" }
   ]
 }

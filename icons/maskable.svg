@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="The Arc">
+  <!-- Full-bleed ground: an adaptive-icon mask can crop anywhere on this. -->
+  <rect width="512" height="512" fill="#0d100d"/>
+  <!-- Mark scaled to 64% and centred, so it survives a circular mask. -->
+  <g transform="translate(256 256) scale(0.64) translate(-256 -256)">
+  <line x1="98" y1="412" x2="414" y2="412" stroke="#333a30" stroke-width="7" stroke-linecap="round"/>
+  <path d="M124 362C188 328 234 298 286 236C324 190 352 166 380 144"
+        fill="none" stroke="#4a3a20" stroke-width="40" stroke-linecap="round"/>
+  <path d="M124 362C188 328 234 298 286 236C324 190 352 166 380 144"
+        fill="none" stroke="#c8994f" stroke-width="19" stroke-linecap="round"/>
+  <rect x="-22" y="-22" width="44" height="44" rx="4" transform="translate(124 362) rotate(45)"
+        fill="#0d100d" stroke="#c8994f" stroke-width="11"/>
+  <rect x="-25" y="-25" width="50" height="50" rx="4" transform="translate(286 236) rotate(45)"
+        fill="#0d100d" stroke="#c8994f" stroke-width="11"/>
+  <rect x="-34" y="-34" width="68" height="68" rx="5" transform="translate(384 140) rotate(45)"
+        fill="#e3be7c"/>
+  </g>
+</svg>

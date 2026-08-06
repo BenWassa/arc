@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://benwassa.github.io/arc/sitemap.xml
