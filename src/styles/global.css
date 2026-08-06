@@ -22,7 +22,7 @@
 
 @font-face {
   font-family: 'Literata';
-  src: url('./fonts/literata-latin-var.woff2') format('woff2-variations');
+  src: url('/arc/fonts/literata-latin-var.woff2') format('woff2-variations');
   font-weight: 400 600;
   font-style: normal;
   font-display: swap;
@@ -33,7 +33,7 @@
 
 @font-face {
   font-family: 'Literata';
-  src: url('./fonts/literata-latin-italic-var.woff2') format('woff2-variations');
+  src: url('/arc/fonts/literata-latin-italic-var.woff2') format('woff2-variations');
   font-weight: 400 500;
   font-style: italic;
   font-display: swap;
@@ -44,7 +44,7 @@
 
 @font-face {
   font-family: 'IBM Plex Mono';
-  src: url('./fonts/plex-mono-latin-400.woff2') format('woff2');
+  src: url('/arc/fonts/plex-mono-latin-400.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -52,7 +52,7 @@
 
 @font-face {
   font-family: 'IBM Plex Mono';
-  src: url('./fonts/plex-mono-latin-500.woff2') format('woff2');
+  src: url('/arc/fonts/plex-mono-latin-500.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
   font-display: swap;

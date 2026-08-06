@@ -1,0 +1,12 @@
+dist
+dev-dist
+node_modules
+graphify-out
+package-lock.json
+
+# Hand-tuned and deliberately formatted — not Prettier's business.
+src/styles/global.css
+public/
+index.html
+README.md
+DESIGN.md
