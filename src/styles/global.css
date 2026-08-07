@@ -1364,6 +1364,151 @@
     color: var(--bronze-bright);
   }
 
+  /* --- Plate viewer -------------------------------------------------------
+     The plates are tall portrait engravings; a phone can only show one well by
+     giving it the whole screen. The chrome is a bar above and a bar below, so
+     the plate itself keeps every pixel between them. */
+
+  /* Full-bleed on a handheld, where the plate needs every pixel; a centred
+     panel from the tablet breakpoint up, where the document behind it is
+     worth keeping in view. */
+  .plate-viewer {
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    overflow: hidden;
+  }
+
+  @media (min-width: 821px) {
+    /* Narrow, because the plates are portrait: a wide panel only buys
+       letterboxing either side of the engraving. */
+    .plate-viewer {
+      width: min(92vw, 560px);
+      height: min(92dvh, 1040px);
+      max-height: 92dvh;
+      margin: auto;
+    }
+
+    .plate-viewer__inner {
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
+    }
+  }
+
+  .plate-viewer::backdrop {
+    background: rgba(4, 6, 4, 0.9);
+    backdrop-filter: blur(6px);
+  }
+
+  .plate-viewer__inner {
+    height: 100%;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    gap: var(--s-3);
+    padding:
+      max(var(--s-4), env(safe-area-inset-top)) var(--s-4)
+      max(var(--s-4), env(safe-area-inset-bottom));
+    background: var(--basalt);
+    border-left: 1px solid var(--line);
+  }
+
+  .plate-viewer__bar {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding-bottom: var(--s-3);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .plate-viewer__title {
+    margin: var(--s-2) 0 0;
+    color: var(--ink);
+    font-size: 1.15rem;
+    line-height: 1.25;
+  }
+
+  .plate-viewer__close {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--edge-control);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--ink);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: border-color 160ms ease-out, color 160ms ease-out;
+  }
+
+  .plate-viewer__close:hover {
+    border-color: var(--bronze);
+    color: var(--bronze-bright);
+  }
+
+  /* The plate fits the space it is given rather than the space it wants, so
+     the foot controls never get pushed off a short screen.
+
+     The image is taken out of flow and told to fill this box rather than given
+     a percentage max-height: a percentage resolves against the parent only
+     when that parent's height is definite, and a grid track sized in `fr` is
+     not reliably definite enough to trust a 1400px-tall engraving to. */
+  .plate-viewer__stage {
+    position: relative;
+    min-height: 0;
+    margin: 0;
+  }
+
+  .plate-viewer__stage img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .plate-viewer__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+  }
+
+  .plate-viewer__count {
+    margin: 0;
+    color: var(--ink-faint);
+    font-family: var(--mono);
+    font-size: var(--t-label);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.1em;
+  }
+
+  .plate-viewer__original {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-2);
+    color: var(--ink-faint);
+    font-family: var(--mono);
+    font-size: var(--t-label);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .plate-viewer__original:hover {
+    color: var(--bronze-bright);
+  }
+
   /* --- Deck position readout --------------------------------------------
      Belongs to the handheld navigation model only; the desktop document lays
      the same lists out vertically, where a position readout would be noise.
@@ -2015,6 +2160,7 @@
   .deck-status,
   .emblem,
   .plate-link,
+  .plate-viewer,
   .app-dock,
   .skip-link,
   .runner,

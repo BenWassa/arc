@@ -1,5 +1,4 @@
 import { ARCHETYPES } from '@/content/archetypes';
-import { CHAPTER_PLATES } from '@/content/plates';
 import { useDeck } from '@/hooks/useDeck';
 import { useIsHandheld } from '@/hooks/useMediaQuery';
 import { ChapterHead } from './ChapterHead';
@@ -19,7 +18,7 @@ export function ThesisChapter() {
         titleId="thesis-title"
         title="Stories as instructions."
         deck="The stories a man returns to are diagnostic. Two figures recur in these ones, and the whole arc runs from the first to the second."
-        plate={CHAPTER_PLATES.thesis}
+        plate="thesis-operator-and-steward"
       />
 
       <div className="thesis">

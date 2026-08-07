@@ -1,23 +1,33 @@
+import { usePlateViewer } from '@/components/plates/plateViewerContext';
+import { PLATES, PLATE_INDEX } from '@/content/plates';
+
 interface PlateLinkProps {
-  readonly href: string;
-  /** Completes "View the engraved plate for …" — keep it a noun phrase. */
-  readonly label: string;
+  readonly plateId: string;
 }
 
 /**
- * Opens the full engraved plate. It is deliberately a plain link to the image
- * rather than a lightbox: the plate is a thing to keep, so handing the reader
- * the file itself lets them zoom, save, or print it with the tools they
- * already have.
+ * Opens the plate in the viewer — but stays a real link to the image.
+ *
+ * Middle-click, cmd-click and "open in new tab" therefore still do what they
+ * look like they do, and with scripting off the plate is still reachable. The
+ * viewer is the enhancement, not the only door.
  */
-export function PlateLink({ href, label }: PlateLinkProps) {
+export function PlateLink({ plateId }: PlateLinkProps) {
+  const viewer = usePlateViewer();
+  const plate = PLATES[PLATE_INDEX.get(plateId) ?? -1];
+  if (!plate) return null;
+
   return (
     <a
       className="plate-link"
-      href={href}
-      target="_blank"
-      rel="noopener"
-      aria-label={`View the engraved plate for ${label}`}
+      href={plate.href}
+      aria-label={`View the engraved plate for ${plate.title}`}
+      onClick={(event) => {
+        // Leave the modified clicks to the browser; they mean "somewhere else".
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        viewer.open(plateId);
+      }}
     >
       Plate
       <span aria-hidden="true">↗</span>

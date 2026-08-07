@@ -6,8 +6,8 @@ interface ChapterHeadProps {
   readonly titleId: string;
   readonly title: string;
   readonly deck: ReactNode;
-  /** Some chapters were engraved as a single plate; those offer it here. */
-  readonly plate?: { readonly href: string; readonly title: string };
+  /** Id of this chapter's engraved plate, for chapters that have one. */
+  readonly plate?: string;
 }
 
 export function ChapterHead({ numeral, titleId, title, deck, plate }: ChapterHeadProps) {
@@ -19,7 +19,7 @@ export function ChapterHead({ numeral, titleId, title, deck, plate }: ChapterHea
       <div>
         <h2 id={titleId}>{title}</h2>
         <p className="chapter__deck">{deck}</p>
-        {plate && <PlateLink href={plate.href} label={plate.title} />}
+        {plate && <PlateLink plateId={plate} />}
       </div>
     </header>
   );

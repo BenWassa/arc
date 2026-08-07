@@ -7,6 +7,7 @@ import { ThesisChapter } from '@/components/chapters/ThesisChapter';
 import { ChapterBar } from '@/components/layout/ChapterBar';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
+import { PlateViewerProvider } from '@/components/plates/PlateViewer';
 import { AppDock } from '@/components/pwa/AppDock';
 import { CHAPTER_IDS, CHAPTERS } from '@/content/chapters';
 import { useActiveChapter } from '@/hooks/useActiveChapter';
@@ -21,7 +22,7 @@ export function App() {
   useAnchorFocus(reduceMotion);
 
   return (
-    <>
+    <PlateViewerProvider>
       <div className="site-frame">
         <a className="skip-link" href="#main">
           Skip to the manifesto
@@ -43,6 +44,6 @@ export function App() {
 
       <ChapterBar activeChapter={activeChapter} />
       <AppDock />
-    </>
+    </PlateViewerProvider>
   );
 }

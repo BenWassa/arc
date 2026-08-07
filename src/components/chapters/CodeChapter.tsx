@@ -52,7 +52,7 @@ export function CodeChapter() {
                 <Permalink targetId={law.id} label={`Link to law ${law.number}`} />
               </h3>
               <p>{law.body}</p>
-              <PlateLink href={law.plate} label={`law ${law.number}, ${law.title}`} />
+              <PlateLink plateId={law.plate} />
             </div>
             <aside className="law__test">
               <p className="eyebrow">The test</p>

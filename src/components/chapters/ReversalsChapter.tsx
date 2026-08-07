@@ -1,5 +1,4 @@
 import { REVERSALS } from '@/content/reversals';
-import { CHAPTER_PLATES } from '@/content/plates';
 import { ChapterHead } from './ChapterHead';
 
 export function ReversalsChapter() {
@@ -10,7 +9,7 @@ export function ReversalsChapter() {
         titleId="reversals-title"
         title="Every virtue has a counterfeit."
         deck="A law becomes dangerous when its appearance survives after its purpose has been lost. Audit not only whether the virtue is present, but what it is doing."
-        plate={CHAPTER_PLATES.reversals}
+        plate="reversals-how-virtues-curdle"
       />
 
       <ul className="reversals">
