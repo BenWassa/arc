@@ -1,8 +1,17 @@
 import { LAWS } from '@/content/laws';
+import { useDeck } from '@/hooks/useDeck';
+import { useIsHandheld } from '@/hooks/useMediaQuery';
 import { ChapterHead } from './ChapterHead';
+import { DeckStatus } from './DeckStatus';
 import { Permalink } from './Permalink';
 
 export function CodeChapter() {
+  // Seven peers you look a law up in, not prose you read straight through —
+  // so on a handheld they become a deck you thumb across instead of four
+  // screens of scroll.
+  const handheld = useIsHandheld();
+  const { ref: deckRef, index, goTo } = useDeck<HTMLOListElement>(handheld);
+
   return (
     <section id="code" className="chapter chapter--ledger" aria-labelledby="code-title">
       <ChapterHead
@@ -12,7 +21,12 @@ export function CodeChapter() {
         deck="Capability is common. Governed capability is rare. Each law exists to govern power, not to generate it — so each one carries the test that tells you whether it is actually in force."
       />
 
-      <ol className="laws">
+      <ol
+        className="laws deck"
+        aria-label="The seven laws"
+        ref={deckRef}
+        tabIndex={handheld ? 0 : undefined}
+      >
         {LAWS.map((law) => (
           <li className="law rail" id={law.id} key={law.id}>
             <p className="numeral law__number" aria-hidden="true">
@@ -32,6 +46,14 @@ export function CodeChapter() {
           </li>
         ))}
       </ol>
+
+      <DeckStatus
+        count={LAWS.length}
+        index={index}
+        onSelect={goTo}
+        label={(position) => `Law ${LAWS[position]?.number ?? ''} of ${String(LAWS.length)}`}
+        enabled={handheld}
+      />
     </section>
   );
 }

@@ -1,16 +1,13 @@
 import { CHAPTERS } from '@/content/chapters';
 import { useReadingProgress } from '@/hooks/useReadingProgress';
 
-const ICON_OPEN = 'M4 7h16M4 12h16M4 17h16';
-const ICON_CLOSE = 'M5 5l14 14M19 5L5 19';
-
 interface SiteHeaderProps {
   readonly activeChapter: string | null;
-  readonly menuOpen: boolean;
-  readonly onToggleMenu: () => void;
+  /** Name of the chapter in view, shown on handhelds where the nav is a bar. */
+  readonly activeLabel: string | null;
 }
 
-export function SiteHeader({ activeChapter, menuOpen, onToggleMenu }: SiteHeaderProps) {
+export function SiteHeader({ activeChapter, activeLabel }: SiteHeaderProps) {
   const progressRef = useReadingProgress<HTMLSpanElement>();
 
   return (
@@ -41,19 +38,12 @@ export function SiteHeader({ activeChapter, menuOpen, onToggleMenu }: SiteHeader
           ))}
         </nav>
 
-        <button
-          id="menuButton"
-          className="menu-button"
-          type="button"
-          aria-expanded={menuOpen}
-          aria-controls="chapter-menu"
-          aria-label={menuOpen ? 'Close chapters' : 'Open chapters'}
-          onClick={onToggleMenu}
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d={menuOpen ? ICON_CLOSE : ICON_OPEN} />
-          </svg>
-        </button>
+        {/* The chapter bar already carries this to assistive tech via
+            aria-current, and every chapter announces its own heading — so this
+            is a sighted-reader cue only, and stays out of the buffer. */}
+        <p className="site-header__where" aria-hidden="true">
+          {activeLabel}
+        </p>
       </div>
     </header>
   );

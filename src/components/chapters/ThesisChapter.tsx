@@ -1,7 +1,16 @@
 import { ARCHETYPES } from '@/content/archetypes';
+import { useDeck } from '@/hooks/useDeck';
+import { useIsHandheld } from '@/hooks/useMediaQuery';
 import { ChapterHead } from './ChapterHead';
+import { DeckStatus } from './DeckStatus';
 
 export function ThesisChapter() {
+  // A deck of two rather than a toggle: the chapter says the arc "runs from the
+  // first to the second", and swiping operator → steward performs that sentence
+  // instead of hiding one behind the other.
+  const handheld = useIsHandheld();
+  const { ref: deckRef, index, goTo } = useDeck<HTMLUListElement>(handheld);
+
   return (
     <section id="thesis" className="chapter" aria-labelledby="thesis-title">
       <ChapterHead
@@ -18,7 +27,12 @@ export function ThesisChapter() {
           them and they govern you anyway. <em>Read them consciously and they become a map.</em>
         </p>
 
-        <ul className="archetypes">
+        <ul
+          className="archetypes deck"
+          aria-label="The two figures"
+          ref={deckRef}
+          tabIndex={handheld ? 0 : undefined}
+        >
           {ARCHETYPES.map((archetype) => (
             <li className="archetype" key={archetype.role}>
               <p className="archetype__role">{archetype.role}</p>
@@ -29,6 +43,14 @@ export function ThesisChapter() {
             </li>
           ))}
         </ul>
+
+        <DeckStatus
+          count={ARCHETYPES.length}
+          index={index}
+          onSelect={goTo}
+          label={(position) => ARCHETYPES[position]?.role ?? ''}
+          enabled={handheld}
+        />
       </div>
     </section>
   );
