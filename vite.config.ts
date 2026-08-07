@@ -24,7 +24,12 @@ export default defineConfig({
       injectRegister: null,
       manifest: false,
       injectManifest: {
-        globPatterns: ['**/*.{js,css,html,woff2,svg,png,webmanifest}'],
+        // Emblems are part of the reading experience, so they are precached
+        // with everything else. The full plates are not: they are ~860 KB of
+        // artefact a reader opens deliberately, and an offline promise worth
+        // keeping is one that does not cost a megabyte to make.
+        globPatterns: ['**/*.{js,css,html,woff2,svg,png,webp,webmanifest}'],
+        globIgnores: ['plates/**'],
       },
       devOptions: {
         enabled: true,

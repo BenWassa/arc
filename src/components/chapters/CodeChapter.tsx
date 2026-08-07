@@ -4,6 +4,7 @@ import { useIsHandheld } from '@/hooks/useMediaQuery';
 import { ChapterHead } from './ChapterHead';
 import { DeckStatus } from './DeckStatus';
 import { Permalink } from './Permalink';
+import { PlateLink } from './PlateLink';
 
 export function CodeChapter() {
   // Seven peers you look a law up in, not prose you read straight through —
@@ -29,15 +30,29 @@ export function CodeChapter() {
       >
         {LAWS.map((law) => (
           <li className="law rail" id={law.id} key={law.id}>
-            <p className="numeral law__number" aria-hidden="true">
-              {law.number}
-            </p>
+            <div className="law__mark">
+              <p className="numeral law__number" aria-hidden="true">
+                {law.number}
+              </p>
+              {/* Decorative: every word on the plate this was cut from is
+                  already in the prose beside it. */}
+              <img
+                className="emblem"
+                src={law.emblem}
+                alt=""
+                width={240}
+                height={240}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
             <div className="entry">
               <h3>
                 {law.title}
                 <Permalink targetId={law.id} label={`Link to law ${law.number}`} />
               </h3>
               <p>{law.body}</p>
+              <PlateLink href={law.plate} label={`law ${law.number}, ${law.title}`} />
             </div>
             <aside className="law__test">
               <p className="eyebrow">The test</p>

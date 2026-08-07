@@ -1,4 +1,5 @@
 import { ARCHETYPES } from '@/content/archetypes';
+import { CHAPTER_PLATES } from '@/content/plates';
 import { useDeck } from '@/hooks/useDeck';
 import { useIsHandheld } from '@/hooks/useMediaQuery';
 import { ChapterHead } from './ChapterHead';
@@ -18,6 +19,7 @@ export function ThesisChapter() {
         titleId="thesis-title"
         title="Stories as instructions."
         deck="The stories a man returns to are diagnostic. Two figures recur in these ones, and the whole arc runs from the first to the second."
+        plate={CHAPTER_PLATES.thesis}
       />
 
       <div className="thesis">
@@ -35,6 +37,15 @@ export function ThesisChapter() {
         >
           {ARCHETYPES.map((archetype) => (
             <li className="archetype" key={archetype.role}>
+              <img
+                className="emblem archetype__emblem"
+                src={archetype.emblem}
+                alt=""
+                width={240}
+                height={240}
+                loading="lazy"
+                decoding="async"
+              />
               <p className="archetype__role">{archetype.role}</p>
               <h3>{archetype.title}</h3>
               <p className="archetype__body">

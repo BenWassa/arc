@@ -1,4 +1,5 @@
 import { GATES } from '@/content/gates';
+import { CHAPTER_PLATES } from '@/content/plates';
 import { FilterRunner } from '@/components/runner/FilterRunner';
 import { useDeck } from '@/hooks/useDeck';
 import { useIsHandheld } from '@/hooks/useMediaQuery';
@@ -20,6 +21,7 @@ export function FilterChapter() {
         titleId="filter-title"
         title="Five gates before action."
         deck="A code governs identity. A filter governs decisions. Use these questions when the answer is emotionally convenient, reputationally attractive, or difficult to reverse. They are in order: the first gate carries the most weight."
+        plate={CHAPTER_PLATES.filter}
       />
 
       <ol

@@ -1313,6 +1313,57 @@
     cursor: pointer;
   }
 
+  /* --- Emblems and plates ------------------------------------------------
+     Each law was engraved as a full plate. The plate's *words* stay out of the
+     page — the prose beside them already says it, canonically — so only the
+     medallion is cut out and brought in. An emblem carries no copy, which is
+     what lets it sit next to the text without repeating it.
+
+     They are `alt=""` for the same reason: describing the sword beside "master
+     restraint before you master force" would say the sentence twice. */
+
+  /* Each medallion was struck on the plate's own near-black ground, a shade off
+     ours. Clipping to the disc it is already drawn as retires the seam without
+     a per-image cutout, and reads as struck metal rather than a pasted crop. */
+  .emblem {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px var(--line);
+    opacity: 0.95;
+  }
+
+  .law__mark {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--s-4);
+  }
+
+  .archetype__emblem {
+    grid-column: 1;
+    margin-bottom: var(--s-3);
+  }
+
+  .plate-link {
+    margin-top: var(--s-4);
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    color: var(--ink-faint);
+    font-family: var(--mono);
+    font-size: var(--t-label);
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 160ms ease-out;
+  }
+
+  .plate-link:hover {
+    color: var(--bronze-bright);
+  }
+
   /* --- Deck position readout --------------------------------------------
      Belongs to the handheld navigation model only; the desktop document lays
      the same lists out vertically, where a position readout would be noise.
@@ -1723,6 +1774,20 @@
     margin-top: 0;
   }
 
+  /* On a card the rail has folded away, so the numeral and its emblem share
+     one line across the head of the card instead of stacking in a margin. */
+  .deck .law__mark {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .deck .emblem {
+    width: 52px;
+    height: 52px;
+  }
+
   .deck .entry {
     margin-bottom: var(--s-5);
   }
@@ -1943,9 +2008,13 @@
     background: none;
   }
 
+  /* A medallion struck on near-black prints as a puddle of ink, and a link to
+     an image is dead text on paper. Both are screen affordances. */
   .site-header,
   .chapter-bar,
   .deck-status,
+  .emblem,
+  .plate-link,
   .app-dock,
   .skip-link,
   .runner,

@@ -10,6 +10,8 @@ export interface Archetype {
   readonly title: string;
   readonly body: string;
   readonly note: string;
+  /** Medallion cut from the thesis plate. Decorative: the prose carries it. */
+  readonly emblem: string;
 }
 
 export interface Law {
@@ -18,6 +20,10 @@ export interface Law {
   readonly title: string;
   readonly body: string;
   readonly test: string;
+  /** Medallion cut from this law's plate. Decorative. */
+  readonly emblem: string;
+  /** The full engraved plate, for reading large or printing. */
+  readonly plate: string;
 }
 
 export interface Stage {
